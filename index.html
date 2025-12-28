@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Chemistry C4 Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-900">
+
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-indigo-700 mb-2 tracking-tight">C4: Chemical Changes</h1>
+            <h2 class="text-lg font-medium text-slate-500">Interactive Revision Deck</h2>
+            <div class="mt-4 flex justify-center gap-4">
+                <span id="progress-text" class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-semibold">Card 1 of 15</span>
+                <span id="category-tag" class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm font-semibold">Reactivity</span>
+            </div>
+        </header>
+
+        <!-- Flashcard Area -->
+        <div class="flex flex-col items-center">
+            <div class="perspective w-full max-w-lg h-80 mb-8">
+                <div id="flashcard" class="flip-card-inner">
+                    <!-- Front -->
+                    <div class="flip-card-front bg-white border-2 border-indigo-100">
+                        <p id="question-text" class="text-2xl font-semibold text-slate-800 text-center leading-snug">
+                            Loading...
+                        </p>
+                    </div>
+                    <!-- Back -->
+                    <div class="flip-card-back bg-indigo-600 text-white">
+                        <p id="answer-text" class="text-xl font-medium text-center leading-relaxed">
+                            Loading...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-6">
+                <button id="prev-btn" class="p-4 rounded-full bg-white shadow-md hover:bg-slate-100 transition-colors disabled:opacity-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                
+                <button id="flip-hint-btn" class="px-6 py-2 bg-indigo-100 text-indigo-700 rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-indigo-200 transition-colors">
+                    Click card to flip
+                </button>
+
+                <button id="next-btn" class="p-4 rounded-full bg-white shadow-md hover:bg-slate-100 transition-colors disabled:opacity-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+
+            <!-- Dashboard/Summary -->
+            <div class="mt-12 w-full grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-slate-400 text-xs font-bold uppercase mb-1">Topic Coverage</h3>
+                    <p class="text-sm font-medium">Reactivity, Acids, Redox, Electrolysis</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-slate-400 text-xs font-bold uppercase mb-1">Total Cards</h3>
+                    <p id="total-count" class="text-xl font-bold">15</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <button id="shuffle-btn" class="w-full h-full flex items-center justify-center gap-2 text-indigo-600 font-bold hover:text-indigo-800 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+                        Shuffle Deck
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const flashcardsData = [
+            {
+                question: "What is the order of the Reactivity Series from most to least reactive (first 5)?",
+                answer: "Potassium, Sodium, Lithium, Calcium, Magnesium.",
+                category: "Reactivity"
+            },
+            {
+                question: "What is produced when a metal reacts with an acid?",
+                answer: "A salt and hydrogen gas ($Metal + Acid \\rightarrow Salt + Hydrogen$).",
+                category: "Acids"
+            },
+            {
+                question: "Define 'Oxidation' in terms of electrons.",
+                answer: "Oxidation is the loss of electrons (OIL RIG: Oxidation Is Loss).",
+                category: "Redox"
+            },
+            {
+                question: "Define 'Reduction' in terms of oxygen.",
+                answer: "Reduction is the loss of oxygen from a substance.",
+                category: "Redox"
+            },
+            {
+                question: "Which metal is used to displace copper from copper sulfate solution?",
+                answer: "Any metal higher than copper in the reactivity series, commonly Iron or Magnesium.",
+                category: "Reactivity"
+            },
+            {
+                question: "What is an electrolyte?",
+                answer: "A liquid or solution that can conduct electricity because it contains moving ions.",
+                category: "Electrolysis"
+            },
+            {
+                question: "During electrolysis, which electrode do positive ions (cations) move towards?",
+                answer: "The Cathode (the negative electrode).",
+                category: "Electrolysis"
+            },
+            {
+                question: "What are the products of the electrolysis of molten sodium chloride?",
+                answer: "Sodium metal (at the cathode) and Chlorine gas (at the anode).",
+                category: "Electrolysis"
+            },
+            {
+                question: "What is the general formula for the reaction between a metal carbonate and an acid?",
+                answer: "$Acid + Metal\\ Carbonate \\rightarrow Salt + Water + Carbon\\ Dioxide$.",
+                category: "Acids"
+            },
+            {
+                question: "Why is Cryolite used in the extraction of Aluminium?",
+                answer: "To lower the melting point of the Aluminium Oxide, reducing the energy costs.",
+                category: "Electrolysis"
+            },
+            {
+                question: "What ions are produced by acids in aqueous solutions?",
+                answer: "Hydrogen ions ($H^+$).",
+                category: "Acids"
+            },
+            {
+                question: "What is the pH of a neutral solution?",
+                answer: "pH 7.",
+                category: "Acids"
+            },
+            {
+                question: "In the electrolysis of aqueous solutions, when is hydrogen gas produced at the cathode?",
+                answer: "When the metal in the solution is more reactive than hydrogen.",
+                category: "Electrolysis"
+            },
+            {
+                question: "What is a 'Strong Acid'?",
+                answer: "An acid that is completely ionised in aqueous solution (e.g., $HCl$, $H_2SO_4$, $HNO_3$).",
+                category: "Acids"
+            },
+            {
+                question: "What is the ionic equation for neutralisation?",
+                answer: "$H^+(aq) + OH^-(aq) \\rightarrow H_2O(l)$",
+                category: "Acids"
+            }
+        ];
+
+        let currentIndex = 0;
+        let deck = [...flashcardsData];
+
+        const cardElement = document.getElementById('flashcard');
+        const questionElement = document.getElementById('question-text');
+        const answerElement = document.getElementById('answer-text');
+        const progressElement = document.getElementById('progress-text');
+        const categoryElement = document.getElementById('category-tag');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        const totalCountElement = document.getElementById('total-count');
+
+        function updateCard() {
+            cardElement.classList.remove('flipped');
+            
+            setTimeout(() => {
+                const currentCard = deck[currentIndex];
+                questionElement.innerText = currentCard.question;
+                answerElement.innerText = currentCard.answer;
+                categoryElement.innerText = currentCard.category;
+                progressElement.innerText = `Card ${currentIndex + 1} of ${deck.length}`;
+                
+                prevBtn.disabled = currentIndex === 0;
+                nextBtn.disabled = currentIndex === deck.length - 1;
+
+                if (window.MathJax) {
+                    MathJax.typeset();
+                }
+            }, 150);
+        }
+
+        function shuffleDeck() {
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            currentIndex = 0;
+            updateCard();
+        }
+
+        cardElement.addEventListener('click', () => {
+            cardElement.classList.toggle('flipped');
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < deck.length - 1) {
+                currentIndex++;
+                updateCard();
+            }
+        });
+
+        shuffleBtn.addEventListener('click', () => {
+            shuffleDeck();
+        });
+
+        totalCountElement.innerText = deck.length;
+        updateCard();
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextBtn.click();
+            if (e.key === 'ArrowLeft') prevBtn.click();
+            if (e.key === ' ' || e.key === 'Enter') cardElement.click();
+        });
+    </script>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>
